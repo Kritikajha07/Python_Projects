@@ -1,23 +1,51 @@
-# Python_Projects
-Python Projects Collection
+# Python Projects
 
-This repository contains a collection of my beginner Python projects built while learning programming fundamentals.
+A collection of Python projects developed to explore programming concepts and build practical applications.
 
-About
-These projects are created to practice and strengthen my understanding of Python basics and problem-solving skills.
+## About
 
-Projects
-- Calculator (basic operations)
-- Number Guessing Game
-- Small programs using loops, conditions, and functions
-- Practice exercises for logic building
+This repository showcases my learning journey with Python through hands-on projects, including games, GUI applications, automation, and data analysis.
 
-Tech Stack
+## Projects
+
+### Games & Interactive Applications
+- Higher or Lower – Card Guessing Game
+- Interactive Quiz Application
+- Turtle Racing Game
+- Snake Game
+- Pong Game
+- Turtle Crossing Game
+
+### Applications & Automation
+- Coffee Machine Simulator
+- Coffee Machine using OOP
+- Mail Merge Automation
+- NATO Phonetic Alphabet Converter
+- Password Manager
+- Pomodoro Productivity Timer
+- Distance Converter
+
+### Data Analysis
+- CSV and Pandas Projects
+
+## Technologies
+
 - Python 3
-- VS Code
+- Tkinter
+- Turtle Graphics
+- Pandas
+- CSV
 
-Goal
-To improve coding skills, build logic, and maintain consistency in programming practice.
+## Concepts
 
-Learning Outcome
-Through these projects, I have developed a stronger understanding of core programming concepts such as control flow, functions, and problem-solving approaches, along with improved coding discipline.
+- Programming Fundamentals
+- Object-Oriented Programming
+- File Handling
+- GUI Development
+- Data Processing
+- Automation
+- Problem Solving
+
+## Learning Goals
+
+Continuously improving Python skills through practical projects, exploring new libraries, and developing applications that solve real-world problems.
