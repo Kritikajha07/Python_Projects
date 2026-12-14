@@ -3,6 +3,7 @@ from tkinter import *
 from tkinter import messagebox
 from random import choice, randint, shuffle
 import pyperclip            #used for copying the generated password to clipboard
+import json
 
 # ---------------------------- PASSWORD GENERATOR ------------------------------- #
 
@@ -28,18 +29,51 @@ def save():
     website=entry_web.get()
     email=entry_user.get()
     password=entry_pass.get()
-
-    if len(website)==0 or len(email)==0 or len(password)==0:
+    new_data={website:
+                    {
+                    "email":email,
+                    "password":password,
+                    }
+            }
+    
+    if len(website)==0  or len(password)==0:
         messagebox.showinfo(title="Oops", message="Please don't leave any fields empty!")
     else:
-        is_ok=messagebox.askokcancel(title=website, message=f"These are the details entered: \nEmail: {email} "
-                                                                f"\nPassword: {password} \nIs it ok to save?")
-        if is_ok:
-            file=open("Day-29-Password_Manager/data.txt", "a")
-            file.write(f"{website} | {email} | {password}\n")
-            file.close()
-            entry_web.delete(0, tk.END)
-            entry_pass.delete(0, tk.END)
+        try:
+            with open("Day-29-Password_Manager/data.json", "r") as data_file:
+                #Reading old data
+                data = json.load(data_file)
+        except FileNotFoundError:
+            with open("Day-29-Password_Manager/data.json", "w") as data_file:
+                json.dump(new_data, data_file, indent=4)
+        else:
+            #Updating old data with new data
+            data.update(new_data)
+
+            with open("Day-29-Password_Manager/data.json", "w") as data_file:
+                #Saving updated data
+                json.dump(data, data_file, indent=4)
+        finally:
+            entry_web.delete(0, END)
+            entry_pass.delete(0, END)
+
+# ---------------------------- FIND PASSWORD ------------------------------- #
+
+def find_password():
+    website=entry_web.get()
+    try:
+        with open("Day-29-Password_Manager/data.json") as data_file:
+            data = json.load(data_file)
+    except FileNotFoundError:
+        messagebox.showinfo(title="Error", message="No Data File Found.")
+    else:
+        if website in data:
+            email = data[website]["email"]
+            password = data[website]["password"]
+            messagebox.showinfo(title=website, message=f"Email: {email}\nPassword: {password}")
+        else:
+            messagebox.showinfo(title="Error", message=f"No details for {website} exists.")    
+
 
 # ---------------------------- UI SETUP ------------------------------- #
 
@@ -66,8 +100,8 @@ label_pass.grid(row=3,column=0)
 
 #Entries
 
-entry_web=tk.Entry(root, width=35)
-entry_web.grid(row=1,column=1,columnspan=2,sticky="EW")
+entry_web=tk.Entry(root, width=21)
+entry_web.grid(row=1,column=1,sticky="EW")
 entry_web.focus()
 
 entry_user=tk.Entry(root, width=35)
@@ -80,10 +114,13 @@ entry_pass.grid(row=3,column=1,sticky="EW")         #used sticky to align the pa
 
 #Buttons
 
+button_search=tk.Button(root,text="Search", width=13, command=find_password)
+button_search.grid(row=1,column=2)
+
 button_pass=tk.Button(root, text="Generate Password",command=generate_password)
 button_pass.grid(row=3,column=2)
 
 button_add=tk.Button(root,text="Add", width=36, command=save)
 button_add.grid(row=4,column=1,columnspan=2)
- 
+
 root.mainloop()

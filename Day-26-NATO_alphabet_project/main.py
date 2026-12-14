@@ -64,7 +64,19 @@ import pandas as pd
 data=pd.read_csv("Day-26-NATO_alphabet_project/nato_phonetic_alphabet.csv")
 nato_dict={row["letter"]:row["code"] for _, row in data.iterrows()}
 
-user_input=input("Enter a word: ").upper()
-output=[nato_dict[letter] for letter in user_input]
-print(output)
 
+def generate_phonetic():
+    user_input=input("Enter a word: ").upper()
+
+    try:
+        output=[nato_dict[letter] for letter in user_input]
+
+    except KeyError:
+        print("Sorry, only letters in the alphabet please.")
+        generate_phonetic()
+
+
+    else:
+        print(output)
+
+generate_phonetic()
